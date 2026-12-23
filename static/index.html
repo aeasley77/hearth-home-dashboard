@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Hearth">
+  <meta name="description" content="A calm dashboard for the everyday details of home.">
+  <title>Hearth — Home dashboard</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="Hearth dashboard">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M7 17.5 18 8l11 9.5V29H7V17.5Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14 29v-9h8v9M4.5 18 18 6l13.5 12" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><div class="brand-title">hearth<span class="dot">.</span></div><div class="brand-subtitle">THE HOME DASHBOARD</div></div>
+      </div>
+      <div class="topbar-right">
+        <span class="live-pill"><span class="pulse-dot"></span><span id="service-status">LOCAL DASHBOARD</span></span>
+        <span class="topbar-date" id="topbar-date"></span>
+        <button id="settings-btn" class="icon-button" type="button" aria-label="Open settings" title="Dashboard settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="M19.4 15.1a1.7 1.7 0 0 0 .34 1.9l.06.06-1.8 1.8-.06-.06a1.7 1.7 0 0 0-1.9-.34 1.7 1.7 0 0 0-1.06 1.56V20H9v-.08a1.7 1.7 0 0 0-1.06-1.56 1.7 1.7 0 0 0-1.9.34l-.06.06-1.8-1.8.06-.06a1.7 1.7 0 0 0 .34-1.9A1.7 1.7 0 0 0 3 14v-4a1.7 1.7 0 0 0 1.58-1.08 1.7 1.7 0 0 0-.34-1.9l-.06-.06 1.8-1.8.06.06a1.7 1.7 0 0 0 1.9.34A1.7 1.7 0 0 0 9 4V4h6v.08a1.7 1.7 0 0 0 1.06 1.56 1.7 1.7 0 0 0 1.9-.34l.06-.06 1.8 1.8-.06.06a1.7 1.7 0 0 0-.34 1.9A1.7 1.7 0 0 0 21 10v4a1.7 1.7 0 0 0-1.6 1.1Z"/></svg></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="greeting-row"><div><div class="eyebrow"><span class="morning-line"></span> YOUR SPACE, AT A GLANCE</div><h1 id="greeting">Good evening<span class="soft-period">.</span></h1><p class="muted" id="greeting-caption">A little less to keep in your head.</p></div><span class="location-tag" id="location-tag">⌖ &nbsp; Loading location...</span></section>
+
+      <section class="hero-grid" aria-label="Weather and time">
+        <article class="card weather-card">
+          <div class="card-top"><div><span class="eyebrow subdued">OUTSIDE RIGHT NOW</span><h2 class="weather-place" id="weather-location">Weather</h2></div><span class="chip chip-dark" id="weather-update">CHECKING FORECAST</span></div>
+          <div class="weather-main"><div class="weather-left"><div class="temperature-row"><span class="temperature" id="temperature">--</span><span class="degree">°</span></div><div class="weather-description" id="weather-description">Loading local weather...</div></div><div class="weather-art" id="weather-icon" aria-hidden="true">☀</div></div>
+          <div class="weather-bottom"><div><div class="info-label">HIGH / LOW</div><div class="info-value" id="high-low">--° / --°</div></div><div class="weather-divider"></div><div><div class="info-label">FEELS LIKE</div><div class="info-value" id="feels-like">--°</div></div><div class="weather-divider"></div><div><div class="info-label">RAIN CHANCE</div><div class="info-value" id="rain-chance">--%</div></div></div>
+        </article>
+        <article class="card clock-card"><div class="card-top"><span class="eyebrow subdued">RIGHT HERE, RIGHT NOW</span><span class="clock-symbol" aria-hidden="true">◷</span></div><div class="clock-main"><div class="clock-time-row"><span id="clock-time">--:--</span><span class="clock-ampm" id="clock-ampm">--</span></div><div id="clock-long-date" class="clock-long-date">Thursday, December 17</div></div><div class="clock-bottom"><span class="clock-accent"></span><span id="clock-message">Make room for what matters.</span></div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="card agenda-card"><div class="section-header"><div><span class="eyebrow subdued">THE DAYS AHEAD</span><h2>Upcoming events <span class="section-count" id="event-count">0</span></h2></div><button type="button" class="add-button" id="add-event-btn">＋ <span>Add event</span></button></div><div class="agenda-list" id="agenda-list"><div class="empty-state">Loading calendar...</div></div><div class="card-footer"><span class="footer-dot"></span><span>Local events and read-only Google Calendar</span></div></article>
+        <article class="card forecast-card"><div class="section-header"><div><span class="eyebrow subdued">KEEP AN EYE ON THE SKY</span><h2>5-day forecast</h2></div><span class="small-icon" aria-hidden="true">↗</span></div><div class="forecast-list" id="forecast-list"><div class="empty-state">Checking the forecast...</div></div><div class="card-footer"><span class="footer-dot turquoise"></span><span>Weather data by Open-Meteo</span></div></article>
+      </section>
+
+      <section class="bottom-grid"><article class="card task-card"><div class="section-header"><div><span class="eyebrow subdued">LITTLE THINGS, HANDLED</span><h2>Household reminders <span class="section-count" id="task-count">0</span></h2><p class="task-hint">Check a reminder when it’s done. Unchecked reminders stay on your list.</p></div><button type="button" class="add-button" id="add-task-btn">＋ <span>Add reminder</span></button></div><div id="tasks-list" class="tasks-list"><div class="empty-state">Loading reminders...</div></div></article></section>
+      <footer class="page-footer"><span>HEARTH <span class="footer-separator">/</span> YOUR SPACE, SIMPLIFIED</span><span id="last-sync">Connecting...</span></footer>
+    </main>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading"><div class="modal-top"><div><div class="eyebrow subdued">MAKE IT YOURS</div><h2 id="modal-heading">Add an item</h2></div><button id="close-modal" class="icon-button" type="button" aria-label="Close dialog">✕</button></div>
+    <form id="task-form" class="modal-form" hidden><label>Reminder <input type="text" name="title" maxlength="120" placeholder="e.g. Take trash bins out" required></label><label>Due date <input type="date" name="due_date"></label><label>Category <select name="category"><option>Home</option><option>Errands</option><option>Maintenance</option><option>Other</option></select></label><button class="primary-button" type="submit">Save reminder</button></form>
+    <form id="event-form" class="modal-form" hidden><label>Event <input type="text" name="title" maxlength="120" placeholder="e.g. Dentist appointment" required></label><label>Starts <input type="datetime-local" name="start_at" required></label><label>Ends (optional) <input type="datetime-local" name="end_at"></label><label>Calendar color <select name="color"><option value="blue">Blue</option><option value="violet">Purple</option><option value="mint">Mint</option><option value="amber">Gold</option></select></label><button class="primary-button" type="submit">Save event</button></form>
+    <div id="settings-form" class="modal-form" hidden><label>Dashboard name <input type="text" id="home-name-input" maxlength="60" placeholder="Our Home"></label><button type="button" class="primary-button" id="save-home-name">Save name</button><div class="modal-rule"></div><label for="dashboard-theme-select">Dashboard look <select id="dashboard-theme-select"><option value="standard">Standard · calm dark</option><option value="bottomland">Outdoors · Bottomland (classic)</option><option value="bottomland-detailed">Outdoors · Full Bottomland camo</option><option value="skyrim">Elder Scrolls · Nordic (classic)</option><option value="skyrim-keep">Elder Scrolls · Stone &amp; timber</option><option value="fallout">Fallout · Pip-Boy (classic)</option><option value="fallout-retro">Fallout · Vintage CRT</option></select></label><p id="theme-description" class="settings-note">Theme changes save automatically for every device using this dashboard.</p><div class="modal-rule"></div><label>Weather location <input type="search" id="city-search" placeholder="Search city (e.g. Raleigh)" autocomplete="off"></label><button id="search-city-btn" type="button" class="secondary-button">Find city</button><div id="location-results" class="location-results" aria-live="polite"></div><div class="modal-rule"></div><div class="settings-note"><strong>Google Calendar</strong><p id="google-calendar-status" class="calendar-settings-status">Checking connection…</p></div><button id="google-calendar-connect" type="button" class="secondary-button">Connect Google Calendar</button><p class="settings-note">Read-only sync uses your primary Google calendar. The authorization refresh token stays in the server's ignored data folder.</p></div>
+    <p id="modal-error" class="modal-error" role="alert" hidden></p>
+  </div></div>
+</body>
+</html>

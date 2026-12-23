@@ -1,0 +1,25 @@
+[Unit]
+Description=Hearth home dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hearth
+Group=hearth
+WorkingDirectory=/opt/hearth
+Environment=DASHBOARD_HOST=0.0.0.0
+Environment=DASHBOARD_PORT=5000
+Environment=DASHBOARD_DATA_DIR=/var/lib/hearth
+EnvironmentFile=-/etc/hearth/google-oauth.env
+ExecStart=/usr/bin/python3 /opt/hearth/server.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/hearth
+
+[Install]
+WantedBy=multi-user.target
